@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <defs>
+    <radialGradient id="studio" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e9edf3"/>
+    </radialGradient>
+    <linearGradient id="metalCyl" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="22%" stop-color="#cbd5e1"/>
+      <stop offset="48%" stop-color="#64748b"/>
+      <stop offset="72%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="metalDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <filter id="drop" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#0f172a" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="640" height="480" fill="url(#studio)"/>
+  <ellipse cx="290" cy="390" rx="185" ry="20" fill="#0f172a" fill-opacity="0.14"/>
+
+  <!-- Tapered H-Series Adapter Sleeve Body -->
+  <g transform="translate(115, 165)" filter="url(#drop)">
+    <!-- Tapered sleeve cylinder -->
+    <polygon points="0,32 230,8 230,172 0,148" fill="url(#metalCyl)" stroke="#475569" stroke-width="1.2"/>
+    <!-- External machined thread ridges -->
+    <g stroke="#334155" stroke-opacity="0.55" stroke-width="3">
+      <line x1="236" y1="10" x2="236" y2="170"/>
+      <line x1="246" y1="10" x2="246" y2="170"/>
+      <line x1="256" y1="10" x2="256" y2="170"/>
+      <line x1="266" y1="10" x2="266" y2="170"/>
+      <line x1="276" y1="10" x2="276" y2="170"/>
+      <line x1="286" y1="10" x2="286" y2="170"/>
+    </g>
+    <rect x="230" y="10" width="66" height="160" fill="url(#metalCyl)" fill-opacity="0.65" stroke="#475569" stroke-width="1"/>
+    <!-- Thread stripes -->
+    <g stroke="#1e293b" stroke-opacity="0.45" stroke-width="2.5">
+      <line x1="238" y1="12" x2="242" y2="168"/>
+      <line x1="249" y1="12" x2="253" y2="168"/>
+      <line x1="260" y1="12" x2="264" y2="168"/>
+      <line x1="271" y1="12" x2="275" y2="168"/>
+      <line x1="282" y1="12" x2="286" y2="168"/>
+    </g>
+    <!-- Expansion slit along sleeve -->
+    <line x1="0" y1="90" x2="296" y2="90" stroke="#0f172a" stroke-width="6"/>
+    <!-- Front oval bore opening -->
+    <ellipse cx="0" cy="90" rx="22" ry="58" fill="url(#metalDark)" stroke="#94a3b8" stroke-width="2"/>
+    <ellipse cx="0" cy="90" rx="14" ry="42" fill="#e9edf3" fill-opacity="0.4"/>
+  </g>
+
+  <!-- Accompanying Slotted KM Lock Nut (front right) -->
+  <g transform="translate(465, 295)" filter="url(#drop)">
+    <circle r="84" fill="url(#metalCyl)" stroke="#475569" stroke-width="1.5"/>
+    <!-- 4 hook-spanner slots -->
+    <rect x="-11" y="-88" width="22" height="18" rx="2" fill="#e9edf3"/>
+    <rect x="-11" y="70" width="22" height="18" rx="2" fill="#e9edf3"/>
+    <rect x="-88" y="-11" width="18" height="22" rx="2" fill="#e9edf3"/>
+    <rect x="70" y="-11" width="18" height="22" rx="2" fill="#e9edf3"/>
+    <circle r="54" fill="url(#metalDark)"/>
+    <circle r="44" fill="#edf0f5" stroke="#475569" stroke-width="1.5"/>
+    <circle r="49" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4"/>
+  </g>
+</svg>

@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Axis Sales Corporation — SKF Industrial &amp; Automotive Parts</title>
+  <meta name="description" content="Order genuine SKF adapter sleeves, withdrawal (oil-injection) sleeves, KM lock nuts, MB lock washers, FRB locating rings, and HMSA10 RG oil seals from Axis Sales Corporation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=12" />
+</head>
+<body>
+
+  <!-- Prototype Notice Bar -->
+  <div class="proto-bar" id="protoBar">
+    <div class="container proto-bar__inner">
+      <span class="proto-bar__dot" aria-hidden="true"></span>
+      <span><strong>Storefront Preview:</strong> 414 genuine SKF SKUs with technical specs &amp; direct online ordering. Prices are updated as needed by Axis Sales Corporation.</span>
+      <button class="proto-bar__close" id="protoClose" type="button" aria-label="Dismiss prototype notice">&times;</button>
+    </div>
+  </div>
+
+  <!-- Top Utility Bar -->
+  <div class="utility-bar">
+    <div class="container utility-bar__inner">
+      <div class="utility-bar__group">
+        <span class="utility-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Pan-India Dispatch &amp; Industrial Supply
+        </span>
+        <a href="tel:+919868303461" class="utility-item utility-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Sales Desk: +91 98683 03461
+        </a>
+      </div>
+      <div class="utility-bar__group">
+        <span class="utility-item mono" style="font-size:11.5px;">GSTIN: 07ABPFA3221P1Z5</span>
+        <button class="utility-item utility-link" type="button" data-open-orders>Track Order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header -->
+  <header class="header" id="siteHeader">
+    <div class="container header__main">
+      <!-- Brand Wordmark -->
+      <a href="#top" class="brand" aria-label="Axis Sales Corporation Home">
+        <svg class="brand__mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="48" height="48" rx="11" fill="#0F172A"/>
+          <circle cx="24" cy="24" r="15.5" stroke="#94A3B8" stroke-width="2.5"/>
+          <circle cx="24" cy="24" r="7.5" stroke="#FBBF24" stroke-width="2.5"/>
+          <circle cx="24" cy="12" r="2.6" fill="#FBBF24"/>
+          <circle cx="34.4" cy="18" r="2.6" fill="#E2E8F0"/>
+          <circle cx="34.4" cy="30" r="2.6" fill="#FBBF24"/>
+          <circle cx="24" cy="36" r="2.6" fill="#E2E8F0"/>
+          <circle cx="13.6" cy="30" r="2.6" fill="#FBBF24"/>
+          <circle cx="13.6" cy="18" r="2.6" fill="#E2E8F0"/>
+        </svg>
+        <span class="brand__text">
+          <span class="brand__name">AXIS</span>
+          <span class="brand__sub">Sales Corporation</span>
+        </span>
+      </a>
+
+      <!-- Instant Search -->
+      <form class="search-box" id="headerSearchForm" role="search" autocomplete="off">
+        <svg class="search-box__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input
+          type="search"
+          id="globalSearch"
+          class="search-box__input"
+          placeholder="Search SKF designation or size (e.g. H 205, OH 3044, KM 10, MB 12, FRB 10/110, 25X40X7)..."
+          aria-label="Search parts catalog"
+        />
+        <button type="button" class="search-box__clear" id="searchClear" aria-label="Clear search">&times;</button>
+        <button type="submit" class="search-box__btn">Search</button>
+        <div class="search-results-pop" id="searchPop" aria-live="polite"></div>
+      </form>
+
+      <!-- Action Buttons -->
+      <div class="header__actions">
+        <button type="button" class="icon-action" data-open-rfq title="Request bulk quote">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span class="icon-action__label">Bulk Quote</span>
+        </button>
+        <button type="button" class="icon-action" data-open-orders title="My Orders & Account">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span class="icon-action__label">Orders</span>
+        </button>
+        <button type="button" class="icon-action cart-btn" id="openCartBtn" aria-label="Open shopping cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="icon-action__label">Cart</span>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Category Navigation Strip -->
+    <nav class="nav-strip" aria-label="Product Categories">
+      <div class="container nav-strip__inner">
+        <div class="nav-links" id="navLinks">
+          <button type="button" class="nav-link is-active" data-nav-cat="all">All Parts (414)</button>
+          <button type="button" class="nav-link" data-nav-cat="adapter-sleeves">Adapter Sleeves</button>
+          <button type="button" class="nav-link" data-nav-cat="withdrawal-sleeves">Withdrawal Sleeves</button>
+          <button type="button" class="nav-link" data-nav-cat="lock-nuts">Lock Nuts</button>
+          <button type="button" class="nav-link" data-nav-cat="lock-washers">Lock Washers</button>
+          <button type="button" class="nav-link" data-nav-cat="locating-rings">Locating Rings</button>
+          <button type="button" class="nav-link" data-nav-cat="oil-seals">Oil Seals</button>
+        </div>
+        <a href="#quick-order" class="nav-cta">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Quick Order by SKU
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <img src="./public/images/hero-bearings.svg" alt="Precision industrial bearing and sleeve engineering graphic" class="hero__bg" />
+      <div class="hero__scrim" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div>
+          <div class="hero__eyebrow">Est. 2019 · MSME &amp; GST Registered · Official SKF Catalog</div>
+          <h1 class="hero__title">SKF Sleeves, Locks, Rings &amp; Oil Seals, <span>Ready to Order.</span></h1>
+          <p class="hero__desc">
+            Axis Sales Corporation supplies genuine SKF adapter sleeves, oil-injection withdrawal sleeves, KM lock nuts, MB lock washers, FRB locating rings, and HMSA10 RG radial shaft oil seals — complete with verified dimensions, weights, and online ordering.
+          </p>
+          <div class="hero__ctas">
+            <a href="#catalog" class="btn btn--primary">
+              Browse 414 SKUs
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="#quick-order" class="btn btn--ghost-light">Quick Order by SKU</a>
+            <button type="button" class="btn btn--ghost-light" data-open-rfq>Request Bulk Quote</button>
+          </div>
+          <div class="hero__metrics">
+            <div>
+              <div class="metric__val">6 Lines</div>
+              <div class="metric__lbl">Exact SKF product categories</div>
+            </div>
+            <div>
+              <div class="metric__val">414 SKUs</div>
+              <div class="metric__lbl">From your official stock list</div>
+            </div>
+            <div>
+              <div class="metric__val">352 Priced</div>
+              <div class="metric__lbl">Items ready for online order</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Highlights -->
+    <section class="trust-strip" aria-label="Service Commitments">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <div class="trust-item__icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <div class="trust-item__title">Official SKF Datasheets</div>
+            <div class="trust-item__desc">Bore, OD, width, thread, weight, temp &amp; speed specs loaded.</div>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-item__icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          </div>
+          <div>
+            <div class="trust-item__title">Standard List Pricing</div>
+            <div class="trust-item__desc">Clear unit prices shown excl. GST; updated directly by our team.</div>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-item__icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <div>
+            <div class="trust-item__title">Fast Dispatch</div>
+            <div class="trust-item__desc">Courier, transport cargo &amp; counter pickup supported.</div>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-item__icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>
+          </div>
+          <div>
+            <div class="trust-item__title">GST-Ready B2B Orders</div>
+            <div class="trust-item__desc">Capture company name, GSTIN &amp; PO number at checkout.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Showcase -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Product Range</div>
+            <h2 class="section-title">Shop by Component Category</h2>
+            <p class="section-sub">6 core SKF component lines with genuine studio product photos from your attached datasheets.</p>
+          </div>
+          <button type="button" class="btn btn--outline btn--sm" id="showAllCatsBtn">View All 414 SKUs</button>
+        </div>
+        <div class="cat-grid" id="categoriesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Catalog & Ordering Section -->
+    <section class="section section--subtle" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Online Ordering Catalog</div>
+            <h2 class="section-title">Browse Parts &amp; Add to Order</h2>
+            <p class="section-sub">Click any SKU for full SKF dimensions, weight, material, thread, and compatibility. Items listed on request display a one-click Quote button.</p>
+          </div>
+        </div>
+
+        <div class="catalog-layout">
+          <!-- Left Filters Sidebar -->
+          <aside class="filters-panel" aria-label="Catalog Filters">
+            <div class="filters-panel__head">
+              <span class="filters-panel__title">Filter Parts</span>
+              <button type="button" class="filter-reset" id="resetFiltersBtn">Reset all</button>
+            </div>
+
+            <div class="filter-group">
+              <div class="filter-group__label">Category</div>
+              <div class="filter-list" id="sidebarCategories"></div>
+            </div>
+
+            <div class="filter-group">
+              <div class="filter-group__label">Pricing Status</div>
+              <label class="check-row"><input type="checkbox" id="pricedOnly" /> Priced Items Only</label>
+              <label class="check-row"><input type="checkbox" id="porOnly" /> Price on Request Only</label>
+            </div>
+
+            <div class="filter-group">
+              <div class="filter-group__label">SKF Series Type</div>
+              <label class="check-row"><input type="checkbox" value="Complete Set (1:12)" class="grade-check" /> Complete Set (1:12)</label>
+              <label class="check-row"><input type="checkbox" value="Oil-Injection (1:12)" class="grade-check" /> Oil-Injection (OH..H)</label>
+              <label class="check-row"><input type="checkbox" value="Metric Keyway" class="grade-check" /> Metric Lock Nuts</label>
+              <label class="check-row"><input type="checkbox" value="Multi-Tab Steel" class="grade-check" /> Multi-Tab Washers</label>
+              <label class="check-row"><input type="checkbox" value="Housing Stabilizing" class="grade-check" /> Locating Rings (FRB)</label>
+              <label class="check-row"><input type="checkbox" value="NBR · HMSA10 RG" class="grade-check" /> Oil Seals (HMSA10 RG)</label>
+            </div>
+          </aside>
+
+          <!-- Main Product Area -->
+          <div>
+            <div class="catalog-toolbar">
+              <div class="catalog-toolbar__left">
+                <span class="catalog-toolbar__count">Showing <strong id="resultCount">0</strong> SKUs</span>
+              </div>
+              <div class="catalog-toolbar__right">
+                <label for="sortSelect" class="sr-only">Sort products</label>
+                <select id="sortSelect" class="sort-select">
+                  <option value="featured">Sort: Catalog Order</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="sku-asc">Part No.: A–Z</option>
+                </select>
+                <div class="view-toggle" role="group" aria-label="Catalog View Mode">
+                  <button type="button" class="view-btn is-active" id="viewGridBtn" title="Card Grid View" aria-label="Card Grid View">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                  </button>
+                  <button type="button" class="view-btn" id="viewTableBtn" title="Technical Table View" aria-label="Technical Table View">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="active-chips" id="activeChips"></div>
+            <div id="productsContainer"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Order by Part Number -->
+    <section class="section" id="quick-order">
+      <div class="container">
+        <div class="quick-order-card">
+          <div>
+            <div class="section-kicker" style="color:#fbbf24;">Built for Dealers &amp; Purchase Teams</div>
+            <h2>Quick Order by SKF Part Number</h2>
+            <p>
+              Already have your requirement list? Paste designations and quantities below (one per line) and add every matching priced item straight into your cart.
+            </p>
+            <div class="quick-samples">
+              <button type="button" class="sample-tag" data-quick-sample="H 205, 5">+ H 205, 5</button>
+              <button type="button" class="sample-tag" data-quick-sample="OH 3044 H, 1">+ OH 3044 H, 1</button>
+              <button type="button" class="sample-tag" data-quick-sample="KM 10, 10">+ KM 10, 10</button>
+              <button type="button" class="sample-tag" data-quick-sample="MB 10, 10">+ MB 10, 10</button>
+              <button type="button" class="sample-tag" data-quick-sample="FRB 10/110, 4">+ FRB 10/110, 4</button>
+              <button type="button" class="sample-tag" data-quick-sample="25X40X7, 20">+ 25X40X7, 20</button>
+            </div>
+          </div>
+
+          <form class="quick-form" id="quickOrderForm">
+            <label for="quickOrderInput">Enter SKF Designation, Quantity (one per line)</label>
+            <textarea id="quickOrderInput" placeholder="H 205, 5&#10;KM 10, 10&#10;MB 10, 10&#10;FRB 10/110, 4&#10;25X40X7, 20"></textarea>
+            <div class="quick-form__foot">
+              <span class="quick-feedback" id="quickFeedback">Supports comma, colon, or tab before quantity.</span>
+              <button type="submit" class="btn btn--primary btn--sm">Add Matching Items to Cart</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- How Ordering Works -->
+    <section class="section section--subtle" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Seamless Procurement</div>
+            <h2 class="section-title">How Online Ordering Works</h2>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-card__icon">01</div>
+            <h3>Search Any SKF Code</h3>
+            <p>Search by designation, bore/OD/width, thread (`M50x1.5`, `Tr220x4`), or paste a bulk list.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-card__icon">02</div>
+            <h3>Check Verified Specs</h3>
+            <p>Open any part for official SKF dimensions, weight, operating temp, speed limit, and HSN/eClass codes.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-card__icon">03</div>
+            <h3>Cart or Request Quote</h3>
+            <p>Add priced items directly to cart, or click Ask Price on special/unlisted sizes.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-card__icon">04</div>
+            <h3>Print GST Order Slip</h3>
+            <p>Enter company name, GSTIN, PO number, and get a printable confirmation with unique order ID.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Axis Sales Corporation -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">About Axis Sales Corporation</div>
+            <h2 class="section-title">Reliable Supply for Every Rotation</h2>
+            <p class="section-sub">Complete SKF product catalog with verified technical specifications and flexible online ordering.</p>
+          </div>
+          <button type="button" class="btn btn--dark btn--sm" data-open-rfq>Talk to Sales Team</button>
+        </div>
+
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <div class="benefit-card__num">01 / EXACT MATCH</div>
+            <h3>6 Core Industrial Product Lines</h3>
+            <p>Adapter Sleeves (58), Withdrawal Sleeves (12), Lock Nuts (23), Lock Washers (26), Locating Rings (123), and Oil Seals (172) — curated for rapid industrial procurement.</p>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-card__num">02 / VERIFIED SPECS</div>
+            <h3>Official SKF Datasheets Built In</h3>
+            <p>Dimensions, thread sizes, oil injection holes, elastomer material, net weight, speed ratings, and compatible SKF hardware directly on every product modal.</p>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-card__num">03 / DIRECT SUPPORT</div>
+            <h3>Two Delhi Locations &amp; Fast Dispatch</h3>
+            <p>Backed by our Badli Road principal office and G.B. Road showroom in New Delhi, with direct WhatsApp ordering at +91 98683 03461 and GST tax invoicing.</p>
+          </div>
+        </div>
+
+        <!-- Verified Business Credentials -->
+        <div class="cred-strip">
+          <div class="cred-card">
+            <div class="cred-card__icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </div>
+            <div>
+              <div class="cred-card__lbl">GST Registered (Regular)</div>
+              <div class="cred-card__val">07ABPFA3221P1Z5</div>
+              <div class="cred-card__sub">M/S Axis Sales Corporation · Partnership</div>
+            </div>
+          </div>
+          <div class="cred-card">
+            <div class="cred-card__icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="7" y1="16" x2="13" y2="16"/></svg>
+            </div>
+            <div>
+              <div class="cred-card__lbl">MSME / Udyam Registered</div>
+              <div class="cred-card__val">UDYAM-DL-01-0016123</div>
+              <div class="cred-card__sub">Micro Enterprise · Trading (Delhi)</div>
+            </div>
+          </div>
+          <div class="cred-card">
+            <div class="cred-card__icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div class="cred-card__lbl">Established Since</div>
+              <div class="cred-card__val">20 June 2019</div>
+              <div class="cred-card__sub">Serving automotive &amp; industrial buyers</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Locations & Leadership -->
+        <div class="company-grid">
+          <div class="loc-card">
+            <div class="section-kicker">Our Locations in Delhi</div>
+            <h3 style="margin:0 0 8px;font-size:18px;font-weight:800;">Visit or Collect From Either Branch</h3>
+            <div class="loc-item">
+              <span class="loc-item__tag">Principal Office / Godown</span>
+              <p class="loc-item__addr">Ground Floor, CN-588, Khasra No. 136/2, Badli Road, Near Balmiki Mandir, New Delhi, North Delhi, Delhi – 110042</p>
+            </div>
+            <div class="loc-item">
+              <span class="loc-item__tag">G.B. Road Branch</span>
+              <p class="loc-item__addr">Shop MPL No. 5495/68, Ward No. VII, G.B. Road, New Delhi, Central Delhi, Delhi – 110006</p>
+            </div>
+          </div>
+
+          <div class="partners-card">
+            <div class="section-kicker">Leadership</div>
+            <h3 style="margin:0 0 4px;font-size:18px;font-weight:800;">Managing Partners</h3>
+            <p style="margin:0;font-size:13px;color:var(--ink-muted);">Registered Partnership Firm · New Delhi, India</p>
+            <div class="partners-list">
+              <div class="partner-row">
+                <div class="partner-avatar">DG</div>
+                <div>
+                  <div class="partner-name">Deepak Goel</div>
+                  <div class="partner-role">Partner · Axis Sales Corporation</div>
+                </div>
+              </div>
+              <div class="partner-row">
+                <div class="partner-avatar">NG</div>
+                <div>
+                  <div class="partner-name">Neeraj Gupta</div>
+                  <div class="partner-role">Partner · Axis Sales Corporation</div>
+                </div>
+              </div>
+              <div class="partner-row">
+                <div class="partner-avatar">VG</div>
+                <div>
+                  <div class="partner-name">Vikram Goel</div>
+                  <div class="partner-role">Partner · Axis Sales Corporation</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand">
+            <svg class="brand__mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="48" height="48" rx="11" fill="#1E293B"/>
+              <circle cx="24" cy="24" r="15.5" stroke="#94A3B8" stroke-width="2.5"/>
+              <circle cx="24" cy="24" r="7.5" stroke="#FBBF24" stroke-width="2.5"/>
+              <circle cx="24" cy="12" r="2.6" fill="#FBBF24"/>
+              <circle cx="34.4" cy="18" r="2.6" fill="#E2E8F0"/>
+              <circle cx="34.4" cy="30" r="2.6" fill="#FBBF24"/>
+              <circle cx="24" cy="36" r="2.6" fill="#E2E8F0"/>
+              <circle cx="13.6" cy="30" r="2.6" fill="#FBBF24"/>
+              <circle cx="13.6" cy="18" r="2.6" fill="#E2E8F0"/>
+            </svg>
+            <span class="brand__text">
+              <span class="brand__name">AXIS</span>
+              <span class="brand__sub">Sales Corporation</span>
+            </span>
+          </div>
+          <p class="footer__desc">
+            Supplier of SKF adapter sleeves, oil-injection withdrawal sleeves, KM lock nuts, MB lock washers, FRB locating rings, and HMSA10 RG radial shaft oil seals.
+          </p>
+          <button type="button" class="btn btn--primary btn--sm" data-open-rfq>Request Price List / Quote</button>
+        </div>
+
+        <div>
+          <h4>Sleeves &amp; Locks</h4>
+          <ul class="footer-links">
+            <li><button type="button" data-nav-cat="adapter-sleeves">Adapter Sleeves (58)</button></li>
+            <li><button type="button" data-nav-cat="withdrawal-sleeves">Withdrawal Sleeves (12)</button></li>
+            <li><button type="button" data-nav-cat="lock-nuts">Lock Nuts — KM (23)</button></li>
+            <li><button type="button" data-nav-cat="lock-washers">Lock Washers — MB (26)</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Rings &amp; Seals</h4>
+          <ul class="footer-links">
+            <li><button type="button" data-nav-cat="locating-rings">Locating Rings — FRB (123)</button></li>
+            <li><button type="button" data-nav-cat="oil-seals">Oil Seals — HMSA10 RG (172)</button></li>
+            <li><button type="button" data-open-orders>Track Orders</button></li>
+            <li><button type="button" data-open-rfq>Bulk Quote (RFQ)</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact Details</h4>
+          <div class="footer-contact">
+            <div><strong>Head Office (Badli)</strong> CN-588, Ground Floor, Khasra No. 136/2, Badli Road, Near Balmiki Mandir, Delhi – 110042</div>
+            <div><strong>Branch (G.B. Road)</strong> Shop MPL No. 5495/68, Ward No. VII, G.B. Road, New Delhi – 110006</div>
+            <div><strong>Phone / WhatsApp</strong> <a href="tel:+919868303461" style="color:#fbbf24;">+91 98683 03461</a> · <a href="https://wa.me/919868303461" target="_blank" rel="noopener" style="text-decoration:underline;">WhatsApp</a></div>
+            <div><strong>Email</strong> <a href="mailto:axissalescorporation.in@gmail.com">axissalescorporation.in@gmail.com</a></div>
+            <div><strong>GSTIN / Udyam</strong> <span class="mono">07ABPFA3221P1Z5</span> · <span class="mono">UDYAM-DL-01-0016123</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; Axis Sales Corporation. All rights reserved.</span>
+        <span>Axis Sales Corporation · Genuine SKF Industrial Components</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Backdrop -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Shopping Cart Drawer -->
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping Cart" aria-hidden="true">
+    <div class="drawer__head">
+      <h2 class="drawer__title">Your Order Cart (<span id="cartDrawerCount">0</span>)</h2>
+      <button type="button" class="close-btn" data-close-all aria-label="Close cart">&times;</button>
+    </div>
+    <div class="drawer__body" id="cartItems"></div>
+    <div class="drawer__foot" id="cartFooter">
+      <label class="gst-toggle">
+        <span>Include estimated GST (18%)</span>
+        <input type="checkbox" id="gstToggle" checked />
+      </label>
+      <div class="summary-row"><span>Subtotal (excl. GST)</span><span class="mono" id="cartSubtotal">₹0</span></div>
+      <div class="summary-row" id="cartGstRow"><span>Estimated GST (18%)</span><span class="mono" id="cartGst">₹0</span></div>
+      <div class="summary-row summary-row--total"><span>Total Payable</span><span class="mono" id="cartTotal">₹0</span></div>
+      <button type="button" class="btn btn--primary btn--full" id="proceedCheckoutBtn" style="margin-top:12px;">
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Product Detail Modal -->
+  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="pdpModalTitle">
+    <div class="modal__panel">
+      <div class="modal__head">
+        <h2 class="modal__title" id="pdpModalTitle">Part Details</h2>
+        <button type="button" class="close-btn" data-close-all aria-label="Close details">&times;</button>
+      </div>
+      <div class="modal__body" id="pdpModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal__panel">
+      <div class="modal__head">
+        <h2 class="modal__title" id="checkoutTitle">Complete Your Order</h2>
+        <button type="button" class="close-btn" data-close-all aria-label="Close checkout">&times;</button>
+      </div>
+      <div class="modal__body" id="checkoutModalBody"></div>
+    </div>
+  </div>
+
+  <!-- RFQ / Bulk Quote Modal -->
+  <div class="modal" id="rfqModal" role="dialog" aria-modal="true" aria-labelledby="rfqTitle">
+    <div class="modal__panel modal__panel--sm">
+      <div class="modal__head">
+        <h2 class="modal__title" id="rfqTitle">Request Price / Bulk Quote</h2>
+        <button type="button" class="close-btn" data-close-all aria-label="Close quote form">&times;</button>
+      </div>
+      <div class="modal__body">
+        <p style="margin:0 0 16px;color:var(--ink-muted);font-size:14px;">
+          Need a quote for Price-on-Request items, dealer discounts, or special SKF sizes? Send your list below.
+        </p>
+        <form id="rfqForm" class="form-grid">
+          <div class="field">
+            <label for="rfqName">Your Name *</label>
+            <input id="rfqName" required placeholder="e.g. Rajesh Verma" />
+          </div>
+          <div class="field">
+            <label for="rfqCompany">Company / Workshop</label>
+            <input id="rfqCompany" placeholder="e.g. Verma Industrial Corp" />
+          </div>
+          <div class="field">
+            <label for="rfqPhone">Phone / WhatsApp *</label>
+            <input id="rfqPhone" type="tel" required placeholder="+91 98XXX XXXXX" />
+          </div>
+          <div class="field">
+            <label for="rfqEmail">Email Address</label>
+            <input id="rfqEmail" type="email" placeholder="purchase@company.com" />
+          </div>
+          <div class="field field--full">
+            <label for="rfqParts">SKF Designations &amp; Quantities *</label>
+            <textarea id="rfqParts" rows="4" required placeholder="e.g.&#10;FRB 10/100 - 10 pcs&#10;H 214 - 4 pcs"></textarea>
+          </div>
+          <div class="field field--full">
+            <button type="submit" class="btn btn--primary btn--full">Submit Quote Request</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Orders & Account Preview Modal -->
+  <div class="modal" id="ordersModal" role="dialog" aria-modal="true" aria-labelledby="ordersTitle">
+    <div class="modal__panel modal__panel--sm">
+      <div class="modal__head">
+        <h2 class="modal__title" id="ordersTitle">Your Orders &amp; Account Preview</h2>
+        <button type="button" class="close-btn" data-close-all aria-label="Close orders">&times;</button>
+      </div>
+      <div class="modal__body" id="ordersModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="./catalog.js?v=12"></script>
+  <script src="./app.js?v=12"></script>
+</body>
+</html>

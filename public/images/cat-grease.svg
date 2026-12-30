@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <defs>
+    <radialGradient id="studio" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e9edf3"/>
+    </radialGradient>
+    <linearGradient id="tinBody" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="28%" stop-color="#334155"/>
+      <stop offset="56%" stop-color="#1e293b"/>
+      <stop offset="86%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="amberGrease" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="35%" stop-color="#f59e0b"/>
+      <stop offset="72%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <linearGradient id="cartBody" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="30%" stop-color="#cbd5e1"/>
+      <stop offset="68%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <filter id="drop" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#0f172a" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="640" height="480" fill="url(#studio)"/>
+  <ellipse cx="275" cy="396" rx="138" ry="20" fill="#0f172a" fill-opacity="0.16"/>
+  <ellipse cx="470" cy="390" rx="58" ry="12" fill="#0f172a" fill-opacity="0.12"/>
+
+  <!-- Industrial EP2 Grease Tin -->
+  <g transform="translate(155, 145)" filter="url(#drop)">
+    <rect x="0" y="24" width="240" height="218" rx="12" fill="url(#tinBody)"/>
+    <!-- Amber industrial stripe band -->
+    <rect x="0" y="102" width="240" height="64" fill="#d97706"/>
+    <rect x="0" y="102" width="240" height="6" fill="#fde68a" fill-opacity="0.6"/>
+    <text x="120" y="132" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="22" letter-spacing="2" fill="#ffffff">EP2 GREASE</text>
+    <text x="120" y="152" text-anchor="middle" font-family="ui-monospace, monospace" font-weight="700" font-size="12" letter-spacing="1.5" fill="#fef3c7">LITHIUM COMPLEX · NLGI 2</text>
+    <!-- Metal top rim -->
+    <ellipse cx="120" cy="24" rx="120" ry="26" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+    <ellipse cx="120" cy="24" rx="106" ry="20" fill="#1e293b"/>
+    <!-- Rich golden-amber grease swirl inside open tin -->
+    <ellipse cx="120" cy="24" rx="98" ry="16" fill="url(#amberGrease)"/>
+    <path d="M 55 24 Q 95 6 135 22 T 185 18" fill="none" stroke="#fef9c3" stroke-width="6" stroke-linecap="round" opacity="0.65"/>
+  </g>
+
+  <!-- 400g Grease Gun Cartridge -->
+  <g transform="translate(432, 118)" filter="url(#drop)">
+    <rect x="0" y="16" width="76" height="252" rx="6" fill="url(#cartBody)"/>
+    <rect x="0" y="110" width="76" height="54" fill="#0f172a"/>
+    <rect x="0" y="110" width="76" height="5" fill="#d97706"/>
+    <text x="38" y="136" text-anchor="middle" font-family="ui-monospace, monospace" font-weight="700" font-size="13" fill="#fbbf24">400g</text>
+    <text x="38" y="152" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="9" fill="#cbd5e1">CARTRIDGE</text>
+    <ellipse cx="38" cy="16" rx="38" ry="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+    <ellipse cx="38" cy="268" rx="38" ry="10" fill="#334155"/>
+  </g>
+</svg>

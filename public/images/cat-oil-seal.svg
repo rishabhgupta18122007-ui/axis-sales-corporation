@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <defs>
+    <radialGradient id="studio" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e9edf3"/>
+    </radialGradient>
+    <linearGradient id="nbrOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="40%" stop-color="#0f172a"/>
+      <stop offset="75%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="vitonOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a16207"/>
+      <stop offset="45%" stop-color="#713f12"/>
+      <stop offset="80%" stop-color="#451a03"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+    <linearGradient id="spring" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#cbd5e1"/>
+      <stop offset="50%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <filter id="drop" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#0f172a" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="640" height="480" fill="url(#studio)"/>
+  <ellipse cx="265" cy="402" rx="145" ry="20" fill="#0f172a" fill-opacity="0.16"/>
+  <ellipse cx="445" cy="392" rx="108" ry="15" fill="#0f172a" fill-opacity="0.12"/>
+
+  <!-- Viton Brown High-Temp Seal (right rear) -->
+  <g transform="translate(442, 265)" filter="url(#drop)">
+    <circle r="110" fill="url(#vitonOuter)" stroke="#451a03" stroke-width="2"/>
+    <circle r="100" fill="none" stroke="#d97706" stroke-opacity="0.35" stroke-width="2"/>
+    <circle r="86" fill="#3a1704"/>
+    <circle r="76" fill="url(#vitonOuter)"/>
+    <circle r="68" fill="none" stroke="url(#spring)" stroke-width="6" stroke-dasharray="3 2.5"/>
+    <circle r="58" fill="#edf0f5" stroke="#713f12" stroke-width="2"/>
+  </g>
+
+  <!-- Primary Black NBR Double-Lip TC Oil Seal -->
+  <g transform="translate(262, 252)" filter="url(#drop)">
+    <ellipse cx="14" cy="0" rx="140" ry="140" fill="#090d16"/>
+    <circle r="140" fill="url(#nbrOuter)" stroke="#334155" stroke-width="1.5"/>
+    <circle r="128" fill="none" stroke="#475569" stroke-opacity="0.65" stroke-width="2"/>
+    <circle r="110" fill="#070a11"/>
+    <!-- Inner lip chamfer -->
+    <circle r="98" fill="url(#nbrOuter)"/>
+    <!-- Visible stainless garter spring -->
+    <circle r="88" fill="none" stroke="url(#spring)" stroke-width="9" stroke-dasharray="4 2.5"/>
+    <circle r="76" fill="#1e293b"/>
+    <circle r="68" fill="#edf0f5" stroke="#334155" stroke-width="2"/>
+    <!-- Spec highlight -->
+    <path d="M -98 -82 A 128 128 0 0 1 82 -98" fill="none" stroke="#94a3b8" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>

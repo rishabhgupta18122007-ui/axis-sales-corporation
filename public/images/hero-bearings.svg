@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <radialGradient id="bgGlow" cx="76%" cy="46%" r="55%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="48%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#080d1a"/>
+    </radialGradient>
+    <radialGradient id="amberGlow" cx="78%" cy="44%" r="36%">
+      <stop offset="0%" stop-color="#d97706" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#d97706" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="steelOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="22%" stop-color="#94a3b8"/>
+      <stop offset="45%" stop-color="#f8fafc"/>
+      <stop offset="68%" stop-color="#475569"/>
+      <stop offset="88%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="steelDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="45%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="steelInner" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="30%" stop-color="#64748b"/>
+      <stop offset="55%" stop-color="#e2e8f0"/>
+      <stop offset="80%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="brassCage" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="35%" stop-color="#d97706"/>
+      <stop offset="70%" stop-color="#92400e"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <radialGradient id="ballGrad" cx="34%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="26%" stop-color="#e2e8f0"/>
+      <stop offset="58%" stop-color="#64748b"/>
+      <stop offset="88%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#94a3b8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="28" stdDeviation="32" flood-color="#000000" flood-opacity="0.58"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bgGlow)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <rect width="1600" height="900" fill="url(#amberGlow)"/>
+
+  <!-- Precision architectural rings / CAD reference geometry -->
+  <g stroke="#94a3b8" stroke-opacity="0.16" fill="none">
+    <circle cx="1185" cy="445" r="370" stroke-width="1" stroke-dasharray="6 10"/>
+    <circle cx="1185" cy="445" r="320" stroke-width="1"/>
+    <line x1="775" y1="445" x2="1590" y2="445" stroke-dasharray="10 8"/>
+    <line x1="1185" y1="45" x2="1185" y2="855" stroke-dasharray="10 8"/>
+    <path d="M 880 140 L 920 140 M 900 120 L 900 160" stroke="#fbbf24" stroke-opacity="0.4" stroke-width="1.5"/>
+    <path d="M 1465 730 L 1505 730 M 1485 710 L 1485 750" stroke="#fbbf24" stroke-opacity="0.4" stroke-width="1.5"/>
+  </g>
+
+  <!-- Secondary background oil seal ring -->
+  <g transform="translate(880, 620) rotate(-18)" opacity="0.55" filter="url(#shadow)">
+    <circle r="118" fill="#111827" stroke="#334155" stroke-width="14"/>
+    <circle r="86" fill="none" stroke="#d97706" stroke-width="3" stroke-dasharray="4 3"/>
+    <circle r="72" fill="#0b1120"/>
+  </g>
+
+  <!-- Primary Hero Deep-Groove Bearing Assembly -->
+  <g transform="translate(1185, 445)" filter="url(#shadow)">
+    <!-- Outer Housing Bevel -->
+    <circle r="278" fill="url(#steelOuter)"/>
+    <circle r="268" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2"/>
+    <circle r="242" fill="url(#steelDark)"/>
+    <!-- Outer Raceway Groove -->
+    <circle r="228" fill="none" stroke="#94a3b8" stroke-opacity="0.35" stroke-width="18"/>
+    <circle r="218" fill="#090e1a"/>
+
+    <!-- Brass Retainer Cage -->
+    <circle r="184" fill="none" stroke="url(#brassCage)" stroke-width="36"/>
+    <circle r="184" fill="none" stroke="#fef3c7" stroke-opacity="0.28" stroke-width="2"/>
+
+    <!-- 12 Chrome Steel Bearing Balls -->
+    <g id="balls">
+      <circle cx="0" cy="-184" r="39" fill="url(#ballGrad)" stroke="#cbd5e1" stroke-opacity="0.35" stroke-width="1"/>
+      <circle cx="92" cy="-159.35" r="39" fill="url(#ballGrad)" stroke="#cbd5e1" stroke-opacity="0.35" stroke-width="1"/>
+      <circle cx="159.35" cy="-92" r="39" fill="url(#ballGrad)" stroke="#cbd5e1" stroke-opacity="0.35" stroke-width="1"/>
+      <circle cx="184" cy="0" r="39" fill="url(#ballGrad)" stroke="#cbd5e1" stroke-opacity="0.35" stroke-width="1"/>
+      <circle cx="159.35" cy="92" r="39" fill="url(#ballGrad)" stroke="#cbd5e1" stroke-opacity="0.35" stroke-width="1"/>
+      <circle cx="92" cy="159.35" r="39" fill="url(#ballGrad)" stroke="#cbd5e1" stroke-opacity="0.35" stroke-width="1"/>
+      <circle cx="0" cy="184" r="39" fill="url(#ballGrad)" stroke="#cbd5e1" stroke-opacity="0.35" stroke-width="1"/>
+      <circle cx="-92" cy="159.35" r="39" fill="url(#ballGrad)" stroke="#cbd5e1" stroke-opacity="0.35" stroke-width="1"/>
+      <circle cx="-159.35" cy="92" r="39" fill="url(#ballGrad)" stroke="#cbd5e1" stroke-opacity="0.35" stroke-width="1"/>
+      <circle cx="-184" cy="0" r="39" fill="url(#ballGrad)" stroke="#cbd5e1" stroke-opacity="0.35" stroke-width="1"/>
+      <circle cx="-159.35" cy="-92" r="39" fill="url(#ballGrad)" stroke="#cbd5e1" stroke-opacity="0.35" stroke-width="1"/>
+      <circle cx="-92" cy="-159.35" r="39" fill="url(#ballGrad)" stroke="#cbd5e1" stroke-opacity="0.35" stroke-width="1"/>
+    </g>
+
+    <!-- Inner Ring -->
+    <circle r="146" fill="url(#steelInner)"/>
+    <circle r="141" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1.5"/>
+    <circle r="118" fill="url(#steelDark)"/>
+    <!-- Inner Bore Shadow & Taper Hint -->
+    <circle r="102" fill="#090e1a" stroke="#475569" stroke-width="2"/>
+    <circle r="90" fill="none" stroke="#fbbf24" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="12 6"/>
+  </g>
+
+  <!-- Subtle Floating Engineering Callouts -->
+  <g font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#cbd5e1" fill-opacity="0.62">
+    <text x="1420" y="138">TOL ±0.005 mm</text>
+    <text x="1392" y="158" fill="#fbbf24" fill-opacity="0.72">ISO 6200 / H300</text>
+    <line x1="1360" y1="210" x2="1412" y2="148" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="1.2"/>
+    <circle cx="1360" cy="210" r="4" fill="#fbbf24"/>
+  </g>
+</svg>
