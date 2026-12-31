@@ -10,13 +10,17 @@
   const COMPANY_UDYAM = 'UDYAM-DL-01-0016123';
   const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${OWNER_EMAIL}`;
 
-  // Bank & UPI details intentionally kept off the public frontend for privacy.
-  // Share bank details privately via email / WhatsApp after order confirmation.
+  // Manual ICICI Bank Transfer + Dynamic UPI QR config (0% gateway fee)
   const PAYMENT_CONFIG = {
-    showBankDetailsOnFrontend: false,
+    showBankDetailsOnFrontend: true,
+    bankName: 'ICICI Bank',
+    accountName: 'AXIS SALES CORPORATION',
+    accountNumber: '401905000236',
+    ifscCode: 'ICIC0004019',
+    branch: 'East Punjabi Bagh, New Delhi – 110026',
+    // Enter a verified UPI ID (e.g. from ICICI iMobile / BHIM) to activate auto-amount QR:
     upiId: '',
-    upiPayeeName: 'Axis Sales Corporation',
-    qrImagePath: ''
+    upiPayeeName: 'AXIS SALES CORPORATION'
   };
 
   const CATEGORIES = window.AXIS_CATEGORIES || [];
@@ -688,8 +692,15 @@
             <label class="pay-option">
               <input type="radio" name="payMode" value="Bank Transfer (NEFT / RTGS / IMPS)" checked />
               <div>
-                <div class="pay-option__title">Bank Transfer (NEFT / RTGS / IMPS)</div>
-                <div class="pay-option__desc">Bank details will be shared privately via email / WhatsApp after order confirmation.</div>
+                <div class="pay-option__title">Bank Transfer — ICICI Bank (NEFT / RTGS / IMPS)</div>
+                <div class="pay-option__desc">Transfer the exact locked amount below, then enter your Transaction ID / UTR (required).</div>
+              </div>
+            </label>
+            <label class="pay-option">
+              <input type="radio" name="payMode" value="Dynamic UPI QR (Scan & Pay)" />
+              <div>
+                <div class="pay-option__title">UPI QR — Scan &amp; Pay (Exact Bill Amount)</div>
+                <div class="pay-option__desc">${PAYMENT_CONFIG.upiId ? 'Auto-fills exact order total in GPay, PhonePe, Paytm or BHIM.' : 'Ready to enable — add your ICICI UPI ID (from iMobile/BHIM) to go live.'}</div>
               </div>
             </label>
             <label class="pay-option">
@@ -704,12 +715,13 @@
           <div id="payDetailsPanel" class="pay-details-card"></div>
 
           <div class="field" id="utrFieldWrap" style="margin-top:12px;">
-            <label for="coUtr">UTR / Transaction Reference No. (after payment)</label>
-            <input id="coUtr" placeholder="e.g. 436512345678 (optional for test orders)" />
+            <label for="coUtr">Transaction ID / UTR Reference No. <span style="color:#dc2626;">*</span></label>
+            <input id="coUtr" required minlength="6" placeholder="Enter your 12-digit UTR / Bank Transaction ID" class="mono" />
+            <span style="font-size:11.5px;color:var(--ink-muted);">Mandatory for Bank Transfer orders so Axis Sales Corporation can verify your payment against the bank statement before dispatch.</span>
           </div>
 
           <div class="proto-note">
-            <strong>Privacy Safe:</strong> For security, bank account details are not displayed publicly on the website. Our team shares payment details directly upon confirming your order.
+            <strong>Manual Verification:</strong> Payment is confirmed once our team matches your exact amount and Transaction ID / UTR in our ICICI Bank statement.
           </div>
         </div>
 
@@ -729,63 +741,93 @@
           <div class="summary-row"><span>Subtotal (excl. GST)</span><span class="mono">${fmt(m.subtotal)}</span></div>
           ${state.includeGst ? `<div class="summary-row"><span>Est. GST (18%)</span><span class="mono">${fmt(m.gst)}</span></div>` : ''}
           <div class="summary-row summary-row--total"><span>Grand Total</span><span class="mono">${fmt(m.total)}</span></div>
-          <button type="submit" class="btn btn--primary btn--full" style="margin-top:14px;">Place Prototype Order</button>
+          <button type="submit" class="btn btn--primary btn--full" style="margin-top:14px;">Submit Order &amp; Verify Payment</button>
         </aside>
       </form>
     `;
 
     const payPanel = document.getElementById('payDetailsPanel');
     const utrWrap = document.getElementById('utrFieldWrap');
+    const utrInput = document.getElementById('coUtr');
+    const exactTotal = Math.round(m.total);
 
     function renderPayDetails() {
       const selected = (document.querySelector('input[name="payMode"]:checked') || {}).value || '';
       if (selected.includes('UPI QR')) {
         payPanel.style.display = 'block';
-        utrWrap.style.display = 'flex';
-        const upiLink = PAYMENT_CONFIG.upiId
-          ? `upi://pay?pa=${encodeURIComponent(PAYMENT_CONFIG.upiId)}&pn=${encodeURIComponent(PAYMENT_CONFIG.upiPayeeName)}&am=${Math.round(m.total)}&cu=INR`
-          : '';
-        const qrHtml = PAYMENT_CONFIG.qrImagePath
-          ? `<img src="${esc(PAYMENT_CONFIG.qrImagePath)}" alt="Axis Sales Corporation UPI QR" />`
-          : upiLink
-            ? `<img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(upiLink)}" alt="Dynamic UPI QR Code" />`
-            : `<div style="font-size:11.5px;color:var(--ink-muted);line-height:1.4;">
-                 <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.6" style="margin:0 auto 6px;"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/><line x1="21" y1="14" x2="21" y2="21"/><line x1="14" y1="21" x2="18" y2="21"/></svg>
-                 QR Code Slot<br/><strong>${fmt(m.total)}</strong>
-               </div>`;
-        payPanel.innerHTML = `
-          <div class="pay-qr-wrap">
-            <div class="pay-qr-box">${qrHtml}</div>
-            <div>
-              <div style="font-weight:800;font-size:13.5px;margin-bottom:6px;">Scan &amp; Pay ${fmt(m.total)}</div>
-              <div class="pay-kv">
-                <span class="pay-kv__lbl">Payee</span>
-                <span class="pay-kv__val">${esc(PAYMENT_CONFIG.upiPayeeName)}</span>
-              </div>
-              <div class="pay-kv">
-                <span class="pay-kv__lbl">UPI ID</span>
-                <span style="display:flex;align-items:center;">
-                  <span class="pay-kv__val">${esc(PAYMENT_CONFIG.upiId || '[UPI ID to be updated]')}</span>
-                  ${PAYMENT_CONFIG.upiId ? `<button type="button" class="copy-mini" data-copy-val="${esc(PAYMENT_CONFIG.upiId)}">Copy</button>` : ''}
-                </span>
-              </div>
-              <div style="font-size:11.5px;color:var(--ink-muted);margin-top:8px;">
-                Supports GPay, PhonePe, Paytm &amp; BHIM. Enter the 12-digit UTR below after paying.
+        if (PAYMENT_CONFIG.upiId) {
+          utrWrap.style.display = 'flex';
+          if (utrInput) utrInput.required = true;
+          const upiLink = `upi://pay?pa=${encodeURIComponent(PAYMENT_CONFIG.upiId)}&pn=${encodeURIComponent(PAYMENT_CONFIG.upiPayeeName)}&am=${exactTotal}&cu=INR&tn=${encodeURIComponent('Axis Sales Order')}`;
+          const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(upiLink)}`;
+          payPanel.innerHTML = `
+            <div class="pay-qr-wrap">
+              <div class="pay-qr-box"><img src="${qrUrl}" alt="Dynamic UPI QR for ${fmt(exactTotal)}" /></div>
+              <div>
+                <div style="font-size:10.5px;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent);font-weight:700;">Amount Locked in QR</div>
+                <div class="mono" style="font-size:21px;font-weight:800;margin-bottom:6px;">${fmt(exactTotal)}</div>
+                <div class="pay-kv"><span class="pay-kv__lbl">UPI ID</span><span style="display:flex;align-items:center;"><span class="pay-kv__val">${esc(PAYMENT_CONFIG.upiId)}</span><button type="button" class="copy-mini" data-copy-val="${esc(PAYMENT_CONFIG.upiId)}">Copy</button></span></div>
+                <div style="font-size:11.5px;color:var(--ink-muted);margin-top:6px;">Scan with GPay, PhonePe, Paytm or BHIM — the exact bill amount auto-fills. Enter your 12-digit UTR below.</div>
               </div>
             </div>
-          </div>
-        `;
-      } else if (selected.includes('Bank Transfer')) {
-        if (PAYMENT_CONFIG.showBankDetailsOnFrontend) {
-          payPanel.style.display = 'block';
-          utrWrap.style.display = 'flex';
+          `;
         } else {
-          payPanel.style.display = 'none';
-          utrWrap.style.display = 'flex';
+          utrWrap.style.display = 'none';
+          if (utrInput) utrInput.required = false;
+          payPanel.innerHTML = `
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <div style="width:42px;height:42px;border-radius:9px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-border);display:grid;place-items:center;flex-shrink:0;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/><line x1="21" y1="14" x2="21" y2="21"/><line x1="14" y1="21" x2="18" y2="21"/></svg>
+              </div>
+              <div style="font-size:12.5px;line-height:1.5;color:var(--ink-secondary);">
+                <strong style="color:var(--ink);">Dynamic UPI QR needs 1 active UPI ID</strong><br/>
+                Generate a free UPI ID on <strong>ICICI iMobile</strong> or <strong>BHIM</strong> linked to account <span class="mono">401905000236</span>, then paste it into <span class="mono">PAYMENT_CONFIG.upiId</span>. The QR will automatically lock <strong>${fmt(exactTotal)}</strong>.<br/>
+                <span style="color:var(--accent-hover);font-weight:700;">For now, please select Bank Transfer (NEFT / RTGS / IMPS) above.</span>
+              </div>
+            </div>
+          `;
         }
+      } else if (selected.includes('Bank Transfer') && PAYMENT_CONFIG.showBankDetailsOnFrontend) {
+        payPanel.style.display = 'block';
+        utrWrap.style.display = 'flex';
+        if (utrInput) utrInput.required = true;
+        payPanel.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;margin-bottom:10px;border-radius:8px;background:var(--accent);color:#fff;">
+            <div>
+              <div style="font-size:10.5px;text-transform:uppercase;letter-spacing:0.08em;opacity:0.9;font-weight:700;">Exact Amount to Transfer (Locked)</div>
+              <div class="mono" style="font-size:20px;font-weight:800;line-height:1.15;">${fmt(exactTotal)}</div>
+            </div>
+            <button type="button" class="copy-mini" style="margin:0;border-color:#fff;color:var(--accent);" data-copy-val="${exactTotal}">Copy Amount</button>
+          </div>
+          <div style="font-weight:800;font-size:13px;margin-bottom:6px;color:var(--ink);">Transfer via NEFT / RTGS / IMPS to:</div>
+          <div class="pay-kv">
+            <span class="pay-kv__lbl">Account Name</span>
+            <span style="display:flex;align-items:center;">
+              <span class="pay-kv__val">${esc(PAYMENT_CONFIG.accountName)}</span>
+              <button type="button" class="copy-mini" data-copy-val="${esc(PAYMENT_CONFIG.accountName)}">Copy</button>
+            </span>
+          </div>
+          <div class="pay-kv"><span class="pay-kv__lbl">Bank</span><span class="pay-kv__val">${esc(PAYMENT_CONFIG.bankName)}</span></div>
+          <div class="pay-kv">
+            <span class="pay-kv__lbl">Account No.</span>
+            <span style="display:flex;align-items:center;">
+              <span class="pay-kv__val">${esc(PAYMENT_CONFIG.accountNumber)}</span>
+              <button type="button" class="copy-mini" data-copy-val="${esc(PAYMENT_CONFIG.accountNumber)}">Copy</button>
+            </span>
+          </div>
+          <div class="pay-kv">
+            <span class="pay-kv__lbl">IFSC Code</span>
+            <span style="display:flex;align-items:center;">
+              <span class="pay-kv__val">${esc(PAYMENT_CONFIG.ifscCode)}</span>
+              <button type="button" class="copy-mini" data-copy-val="${esc(PAYMENT_CONFIG.ifscCode)}">Copy</button>
+            </span>
+          </div>
+          <div class="pay-kv"><span class="pay-kv__lbl">Branch</span><span class="pay-kv__val">${esc(PAYMENT_CONFIG.branch)}</span></div>
+        `;
       } else {
         payPanel.style.display = 'none';
         utrWrap.style.display = 'none';
+        if (utrInput) utrInput.required = false;
       }
     }
 
@@ -795,7 +837,16 @@
     document.getElementById('checkoutForm').onsubmit = (e) => {
       e.preventDefault();
       const payMode = document.querySelector('input[name="payMode"]:checked').value;
+      if (payMode.includes('UPI QR') && !PAYMENT_CONFIG.upiId) {
+        toast('UPI QR awaits your ICICI UPI ID — please select Bank Transfer.');
+        return;
+      }
       const utr = (document.getElementById('coUtr') ? document.getElementById('coUtr').value.trim() : '');
+      if (payMode.includes('Bank Transfer') && utr.length < 6) {
+        toast('Please enter a valid Transaction ID / UTR number.');
+        document.getElementById('coUtr')?.focus();
+        return;
+      }
       const orderId = `ASC-${String(Math.floor(100000 + Math.random() * 900000))}`;
       const order = {
         id: orderId,
@@ -941,6 +992,9 @@
         </div>
         <h3 style="margin:0;font-size:21px;">Thank you, ${esc(order.customer)}!</h3>
         <div class="order-confirm__id">${esc(order.id)}</div>
+        <div style="display:flex;justify-content:center;gap:8px;align-items:center;margin-bottom:14px;">
+          <span class="stock-pill stock-pill--por">${order.payMode.includes('Bank Transfer') ? 'Payment Pending Manual Verification' : 'Order Pending Dispatch'}</span>
+        </div>
         <div id="emailStatusBox" class="proto-note" style="text-align:left;max-width:520px;margin:0 auto 16px;">
           <strong>Sending order email to ${esc(OWNER_EMAIL)}…</strong>
         </div>
