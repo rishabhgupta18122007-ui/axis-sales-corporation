@@ -2753,165 +2753,134 @@ a {
   100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
 }
 
-/* ---------- Showroom 360° Turntable Rotation (Zero-Clipping) ---------- */
-@keyframes turntableSpin {
-  0%   { transform: perspective(900px) rotateY(0deg) scale(0.92); }
-  25%  { transform: perspective(900px) rotateY(90deg) scale(0.88); }
-  50%  { transform: perspective(900px) rotateY(180deg) scale(0.92); }
-  75%  { transform: perspective(900px) rotateY(270deg) scale(0.88); }
-  100% { transform: perspective(900px) rotateY(360deg) scale(0.92); }
+/* ---------- Real Solid Three.js 3D Viewers + Crisp Card Motion ---------- */
+@keyframes cardFloatGentle {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50%      { transform: translateY(-5px) scale(1.03); }
 }
 
-@keyframes turntableHero {
-  0%   { transform: perspective(1000px) rotateY(0deg) translateY(-2px) scale(0.94); }
-  25%  { transform: perspective(1000px) rotateY(90deg) translateY(-6px) scale(0.9); }
-  50%  { transform: perspective(1000px) rotateY(180deg) translateY(-2px) scale(0.94); }
-  75%  { transform: perspective(1000px) rotateY(270deg) translateY(-6px) scale(0.9); }
-  100% { transform: perspective(1000px) rotateY(360deg) translateY(-2px) scale(0.94); }
+.axis-3d-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
-.product-card__media,
-.cat-card__media,
-.hero-slide__stage,
-.pdp-img {
+.axis-3d-hint {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  z-index: 3;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(6, 24, 56, 0.78);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  pointer-events: none;
+}
+
+.pdp-3d-controls {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pdp-3d-btn {
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: rgba(6, 24, 56, 0.86);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 11px;
+  font-weight: 700;
+  backdrop-filter: blur(6px);
+  transition: background 0.16s;
+}
+
+.pdp-3d-btn:hover,
+.pdp-3d-btn.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.hero-slide__stage {
+  height: 238px;
+  border-radius: 12px;
+  background: radial-gradient(circle at 50% 35%, #ffffff 0%, #eef3fb 70%, #e1eaf6 100%);
   position: relative;
   overflow: hidden;
-  isolation: isolate;
+  padding: 0;
+}
+
+.cat-card__media {
+  background: radial-gradient(circle at 50% 35%, #ffffff 0%, #eef3fb 75%, #e3ebf6 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.product-card__media {
+  position: relative;
+  overflow: hidden;
   background: var(--bg-studio);
 }
 
-/* Subtle showroom circular turntable pedestal on studio floor */
-.product-card__media::before,
-.cat-card__media::before,
-.hero-slide__stage::before,
-.pdp-img::before {
-  content: '';
-  position: absolute;
-  left: 20%;
-  right: 20%;
-  bottom: 12px;
-  height: 18px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(0, 70, 173, 0.14) 0%, rgba(6, 24, 56, 0.08) 45%, transparent 72%);
-  border: 1px solid rgba(0, 70, 173, 0.12);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.hero-slide__stage::before,
-.pdp-img::before {
-  left: 18%;
-  right: 18%;
-  bottom: 16px;
-  height: 24px;
-}
-
-.product-card__media img,
-.cat-card__media img {
+.product-card__media img {
   position: relative;
   z-index: 1;
   width: 100%;
   height: 100%;
-  padding: 20px 22px 28px;
+  padding: 18px 20px 24px;
   object-fit: contain;
   mix-blend-mode: multiply;
-  backface-visibility: visible;
   will-change: transform;
-  transform-origin: center center;
-  animation: turntableSpin 9s linear infinite;
+  animation: cardFloatGentle 5.2s ease-in-out infinite;
 }
 
-.product-card:nth-child(2n) .product-card__media img,
-.cat-card:nth-child(2n) .cat-card__media img {
-  animation-delay: -2.2s;
-  animation-duration: 9.8s;
-}
+.product-card:nth-child(2n) .product-card__media img { animation-delay: -1.4s; }
+.product-card:nth-child(3n) .product-card__media img { animation-delay: -2.8s; }
 
-.product-card:nth-child(3n) .product-card__media img,
-.cat-card:nth-child(3n) .cat-card__media img {
-  animation-delay: -4.5s;
-  animation-duration: 10.6s;
-}
-
-.product-card:nth-child(4n) .product-card__media img {
-  animation-delay: -6.4s;
-}
-
-/* Pause smoothly on hover so buyers can inspect clearly with zero cropping */
-.product-card:hover .product-card__media img,
-.cat-card:hover .cat-card__media img {
+.product-card:hover .product-card__media img {
   animation-play-state: paused;
-  transform: perspective(900px) rotateY(0deg) scale(0.98);
-}
-
-.hero-slide__stage {
-  height: 230px;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 18px 24px 30px;
-}
-
-.hero-slide__stage img {
-  position: relative;
-  z-index: 1;
-  max-height: 100%;
-  max-width: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  mix-blend-mode: multiply;
-  backface-visibility: visible;
-  will-change: transform;
-  transform-origin: center center;
-}
-
-.hero-slide.is-active .hero-slide__stage img {
-  animation: turntableHero 7.5s linear infinite;
-}
-
-.hero-slide__stage:hover img {
-  animation-play-state: paused;
+  transform: translateY(-4px) scale(1.07);
 }
 
 .pdp-img {
-  cursor: grab;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px 24px 34px;
+  position: relative;
+  border-radius: 12px;
+  background: radial-gradient(circle at 50% 35%, #ffffff 0%, #eef3fb 72%, #e1eaf6 100%);
+  overflow: hidden;
+  padding: 0;
+  display: block;
 }
 
 .pdp-img img {
-  position: relative;
-  z-index: 1;
-  max-width: 100%;
-  max-height: 100%;
-  padding: 0;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
+  padding: 24px 24px 48px;
   mix-blend-mode: multiply;
-  backface-visibility: visible;
-  will-change: transform;
-  transition: transform 0.14s ease-out;
-  animation: turntableHero 8s linear infinite;
 }
 
-.pdp-img.is-tilting img {
-  animation: none;
-}
-
-.pdp-3d-badge {
+.card-3d-chip {
   position: absolute;
-  bottom: 10px;
-  right: 10px;
-  z-index: 2;
-  padding: 4px 8px;
+  bottom: 9px;
+  right: 9px;
+  z-index: 3;
+  padding: 3px 7px;
   border-radius: 6px;
-  background: rgba(6, 24, 56, 0.82);
+  background: rgba(0, 70, 173, 0.9);
   color: #fff;
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.04em;
   pointer-events: none;

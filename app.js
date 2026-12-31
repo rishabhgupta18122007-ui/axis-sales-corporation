@@ -129,14 +129,18 @@
   /* ---------- Categories ---------- */
   function renderCategories() {
     const grid = document.getElementById('categoriesGrid');
-    grid.innerHTML = CATEGORIES.map((cat) => {
+    const use3d = window.AXIS_3D && window.AXIS_3D.isSupported();
+    grid.innerHTML = CATEGORIES.map((cat, idx) => {
       const catProds = PRODUCTS.filter((p) => p.category === cat.id);
       const priced = catProds.filter((p) => p.price !== null).length;
       const active = state.category === cat.id ? 'is-active' : '';
+      const media = use3d
+        ? `<canvas class="axis-3d-canvas" data-cat-3d="${cat.id}" data-cat-phase="${(idx * 0.95).toFixed(2)}" aria-label="${esc(cat.name)} 3D model"></canvas><span class="card-3d-chip">3D SOLID</span>`
+        : `<img src="${cat.image}" alt="${esc(cat.name)}" loading="lazy" />`;
       return `
         <button type="button" class="cat-card ${active}" data-cat-select="${cat.id}">
           <div class="cat-card__media">
-            <img src="${cat.image}" alt="${esc(cat.name)}" loading="lazy" />
+            ${media}
             <span class="cat-card__badge">${esc(cat.codeRange)}</span>
           </div>
           <div class="cat-card__body">
@@ -150,6 +154,16 @@
         </button>
       `;
     }).join('');
+
+    if (use3d) {
+      grid.querySelectorAll('canvas[data-cat-3d]').forEach((cv) => {
+        window.AXIS_3D.mount(cv, cv.getAttribute('data-cat-3d'), {
+          phase: Number(cv.getAttribute('data-cat-phase')) || 0,
+          speed: 0.58,
+          zoom: 5.55
+        });
+      });
+    }
 
     const side = document.getElementById('sidebarCategories');
     const allBtn = `
@@ -298,6 +312,7 @@
                     ${p.price !== null ? 'In Stock' : 'On Request'}
                   </span>
                 </div>
+                <span class="card-3d-chip">VIEW 3D</span>
               </div>
               <div class="product-card__body">
                 <span class="product-card__cat">${esc(getCategoryName(p.category))} · SKF</span>
@@ -515,11 +530,24 @@
       <button type="button" class="btn btn--primary btn--full" id="pdpQuoteBtn">Ask Price / Request Quote</button>
     `;
 
+    const use3d = window.AXIS_3D && window.AXIS_3D.isSupported();
     document.getElementById('pdpModalBody').innerHTML = `
       <div class="pdp-grid">
         <div class="pdp-img" id="pdp3dStage">
-          <img src="${p.image}" alt="${esc(p.name)}" id="pdp3dImg" />
-          <span class="pdp-3d-badge">3D VIEW · HOVER</span>
+          ${use3d
+            ? `<canvas class="axis-3d-canvas" id="pdp3dCanvas" aria-label="${esc(p.name)} interactive 3D model"></canvas>
+               <img src="${p.image}" alt="${esc(p.name)}" id="pdpPhotoImg" style="display:none;" />
+               <div class="pdp-3d-controls">
+                 <div style="display:flex;gap:5px;">
+                   <button type="button" class="pdp-3d-btn is-active" id="pdpShow3d">3D Model</button>
+                   <button type="button" class="pdp-3d-btn" id="pdpShowPhoto">Photo</button>
+                 </div>
+                 <div style="display:flex;gap:5px;" id="pdp3dActions">
+                   <button type="button" class="pdp-3d-btn" id="pdpToggleSpin">Pause</button>
+                   <button type="button" class="pdp-3d-btn" id="pdpReset3d">Reset</button>
+                 </div>
+               </div>`
+            : `<img src="${p.image}" alt="${esc(p.name)}" id="pdpPhotoImg" />`}
         </div>
         <div>
           <span class="product-card__cat">${esc(getCategoryName(p.category))} · ${esc(p.grade)}</span>
@@ -542,20 +570,44 @@
 
     openPanel('productModal');
 
-    // Interactive cursor-driven 3D tilt on product image
-    const stage3d = document.getElementById('pdp3dStage');
-    const img3d = document.getElementById('pdp3dImg');
-    if (stage3d && img3d) {
-      stage3d.addEventListener('pointermove', (ev) => {
-        const r = stage3d.getBoundingClientRect();
-        const px = (ev.clientX - r.left) / r.width - 0.5;
-        const py = (ev.clientY - r.top) / r.height - 0.5;
-        stage3d.classList.add('is-tilting');
-        img3d.style.transform = `perspective(900px) rotateY(${(px * 38).toFixed(1)}deg) rotateX(${(-py * 30).toFixed(1)}deg) scale(1.08)`;
+    // Mount real interactive Three.js solid 3D model inside modal
+    const pdpCanvas = document.getElementById('pdp3dCanvas');
+    const pdpPhoto = document.getElementById('pdpPhotoImg');
+    if (use3d && pdpCanvas) {
+      window.AXIS_3D.mount(pdpCanvas, p.category, {
+        interactive: true,
+        allowZoom: true,
+        zoom: 5.25,
+        speed: 0.7
       });
-      stage3d.addEventListener('pointerleave', () => {
-        stage3d.classList.remove('is-tilting');
-        img3d.style.transform = '';
+
+      const show3dBtn = document.getElementById('pdpShow3d');
+      const showPhotoBtn = document.getElementById('pdpShowPhoto');
+      const actionsWrap = document.getElementById('pdp3dActions');
+      const spinBtn = document.getElementById('pdpToggleSpin');
+      const resetBtn = document.getElementById('pdpReset3d');
+
+      show3dBtn?.addEventListener('click', () => {
+        pdpCanvas.style.display = 'block';
+        pdpPhoto.style.display = 'none';
+        actionsWrap.style.display = 'flex';
+        show3dBtn.classList.add('is-active');
+        showPhotoBtn.classList.remove('is-active');
+      });
+      showPhotoBtn?.addEventListener('click', () => {
+        pdpCanvas.style.display = 'none';
+        pdpPhoto.style.display = 'block';
+        actionsWrap.style.display = 'none';
+        showPhotoBtn.classList.add('is-active');
+        show3dBtn.classList.remove('is-active');
+      });
+      spinBtn?.addEventListener('click', () => {
+        const running = window.AXIS_3D.toggleSpin(pdpCanvas);
+        spinBtn.textContent = running ? 'Pause' : 'Spin';
+      });
+      resetBtn?.addEventListener('click', () => {
+        window.AXIS_3D.resetView(pdpCanvas);
+        if (spinBtn) spinBtn.textContent = 'Pause';
       });
     }
   }
@@ -1309,7 +1361,7 @@
     }
   });
 
-  /* ---------- Hero Sliding Product Carousel ---------- */
+  /* ---------- Hero Solid 3D Carousel ---------- */
   function initHeroSlider() {
     const track = document.getElementById('heroSliderTrack');
     const dotsWrap = document.getElementById('heroSliderDots');
@@ -1317,24 +1369,50 @@
     const nextBtn = document.getElementById('heroNext');
     if (!track || !dotsWrap || CATEGORIES.length === 0) return;
 
+    const use3d = window.AXIS_3D && window.AXIS_3D.isSupported();
     let idx = 0;
     let timer = null;
 
-    track.innerHTML = CATEGORIES.map((cat, i) => `
-      <div class="hero-slide ${i === 0 ? 'is-active' : ''}" data-slide="${i}">
-        <div class="hero-slide__stage">
-          <span class="hero-slide__tag">${esc(cat.codeRange)}</span>
-          <img src="${cat.image}" alt="${esc(cat.name)}" />
-        </div>
-        <div class="hero-slide__meta">
-          <div>
-            <h3 class="hero-slide__title">${esc(cat.name)}</h3>
-            <p class="hero-slide__desc">${esc(cat.short)}</p>
+    if (use3d) {
+      track.innerHTML = `
+        <div class="hero-slide is-active">
+          <div class="hero-slide__stage">
+            <span class="hero-slide__tag" id="heroSlideTag">${esc(CATEGORIES[0].codeRange)}</span>
+            <canvas class="axis-3d-canvas" id="hero3dCanvas" aria-label="Interactive 3D SKF component viewer"></canvas>
+            <span class="axis-3d-hint">SOLID 3D · DRAG TO ROTATE</span>
           </div>
-          <button type="button" class="btn btn--dark btn--sm" data-cat-select="${cat.id}">View →</button>
+          <div class="hero-slide__meta">
+            <div>
+              <h3 class="hero-slide__title" id="heroSlideTitle">${esc(CATEGORIES[0].name)}</h3>
+              <p class="hero-slide__desc" id="heroSlideDesc">${esc(CATEGORIES[0].short)}</p>
+            </div>
+            <button type="button" class="btn btn--dark btn--sm" id="heroSlideBtn" data-cat-select="${CATEGORIES[0].id}">View →</button>
+          </div>
         </div>
-      </div>
-    `).join('');
+      `;
+      const heroCanvas = document.getElementById('hero3dCanvas');
+      window.AXIS_3D.mount(heroCanvas, CATEGORIES[0].id, {
+        interactive: true,
+        zoom: 5.45,
+        speed: 0.72
+      });
+    } else {
+      track.innerHTML = CATEGORIES.map((cat, i) => `
+        <div class="hero-slide ${i === 0 ? 'is-active' : ''}" data-slide="${i}">
+          <div class="hero-slide__stage">
+            <span class="hero-slide__tag">${esc(cat.codeRange)}</span>
+            <img src="${cat.image}" alt="${esc(cat.name)}" />
+          </div>
+          <div class="hero-slide__meta">
+            <div>
+              <h3 class="hero-slide__title">${esc(cat.name)}</h3>
+              <p class="hero-slide__desc">${esc(cat.short)}</p>
+            </div>
+            <button type="button" class="btn btn--dark btn--sm" data-cat-select="${cat.id}">View →</button>
+          </div>
+        </div>
+      `).join('');
+    }
 
     dotsWrap.innerHTML = CATEGORIES.map((_, i) => `
       <button type="button" class="hero-dot ${i === 0 ? 'is-active' : ''}" data-dot="${i}" aria-label="Slide ${i + 1}"></button>
@@ -1342,13 +1420,23 @@
 
     function go(next) {
       idx = (next + CATEGORIES.length) % CATEGORIES.length;
-      track.querySelectorAll('.hero-slide').forEach((s, i) => s.classList.toggle('is-active', i === idx));
+      const cat = CATEGORIES[idx];
+      if (use3d) {
+        const heroCanvas = document.getElementById('hero3dCanvas');
+        window.AXIS_3D.setCategory(heroCanvas, cat.id);
+        document.getElementById('heroSlideTag').textContent = cat.codeRange;
+        document.getElementById('heroSlideTitle').textContent = cat.name;
+        document.getElementById('heroSlideDesc').textContent = cat.short;
+        document.getElementById('heroSlideBtn').dataset.catSelect = cat.id;
+      } else {
+        track.querySelectorAll('.hero-slide').forEach((s, i) => s.classList.toggle('is-active', i === idx));
+      }
       dotsWrap.querySelectorAll('.hero-dot').forEach((d, i) => d.classList.toggle('is-active', i === idx));
     }
 
     function restart() {
       if (timer) clearInterval(timer);
-      timer = setInterval(() => go(idx + 1), 3800);
+      timer = setInterval(() => go(idx + 1), 4600);
     }
 
     prevBtn?.addEventListener('click', () => { go(idx - 1); restart(); });
