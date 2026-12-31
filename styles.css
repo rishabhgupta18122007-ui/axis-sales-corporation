@@ -2753,97 +2753,148 @@ a {
   100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
 }
 
-/* ---------- 3D Continuous Orbital Product Motion ---------- */
-@keyframes orbit3D {
-  0%   { transform: perspective(760px) rotateY(-14deg) rotateX(5deg) translateY(0px) scale(1.01); }
-  25%  { transform: perspective(760px) rotateY(0deg) rotateX(8deg) translateY(-6px) scale(1.04); }
-  50%  { transform: perspective(760px) rotateY(14deg) rotateX(-3deg) translateY(-2px) scale(1.02); }
-  75%  { transform: perspective(760px) rotateY(0deg) rotateX(-6deg) translateY(3px) scale(1.01); }
-  100% { transform: perspective(760px) rotateY(-14deg) rotateX(5deg) translateY(0px) scale(1.01); }
+/* ---------- Showroom 360° Turntable Rotation (Zero-Clipping) ---------- */
+@keyframes turntableSpin {
+  0%   { transform: perspective(900px) rotateY(0deg) scale(0.92); }
+  25%  { transform: perspective(900px) rotateY(90deg) scale(0.88); }
+  50%  { transform: perspective(900px) rotateY(180deg) scale(0.92); }
+  75%  { transform: perspective(900px) rotateY(270deg) scale(0.88); }
+  100% { transform: perspective(900px) rotateY(360deg) scale(0.92); }
 }
 
-@keyframes orbit3DHero {
-  0%   { transform: perspective(900px) rotateY(-18deg) rotateX(6deg) translateY(0px) scale(1.02); }
-  25%  { transform: perspective(900px) rotateY(0deg) rotateX(10deg) translateY(-10px) scale(1.06); }
-  50%  { transform: perspective(900px) rotateY(18deg) rotateX(-4deg) translateY(-4px) scale(1.03); }
-  75%  { transform: perspective(900px) rotateY(0deg) rotateX(-8deg) translateY(4px) scale(1.02); }
-  100% { transform: perspective(900px) rotateY(-18deg) rotateX(6deg) translateY(0px) scale(1.02); }
+@keyframes turntableHero {
+  0%   { transform: perspective(1000px) rotateY(0deg) translateY(-2px) scale(0.94); }
+  25%  { transform: perspective(1000px) rotateY(90deg) translateY(-6px) scale(0.9); }
+  50%  { transform: perspective(1000px) rotateY(180deg) translateY(-2px) scale(0.94); }
+  75%  { transform: perspective(1000px) rotateY(270deg) translateY(-6px) scale(0.9); }
+  100% { transform: perspective(1000px) rotateY(360deg) translateY(-2px) scale(0.94); }
 }
 
 .product-card__media,
 .cat-card__media,
 .hero-slide__stage,
 .pdp-img {
-  perspective: 900px;
+  position: relative;
+  overflow: hidden;
   isolation: isolate;
+  background: var(--bg-studio);
 }
 
+/* Subtle showroom circular turntable pedestal on studio floor */
 .product-card__media::before,
 .cat-card__media::before,
 .hero-slide__stage::before,
 .pdp-img::before {
   content: '';
   position: absolute;
-  left: 24%;
-  right: 24%;
-  bottom: 10px;
-  height: 14px;
+  left: 20%;
+  right: 20%;
+  bottom: 12px;
+  height: 18px;
   border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(6, 24, 56, 0.16), transparent 72%);
+  background: radial-gradient(ellipse at center, rgba(0, 70, 173, 0.14) 0%, rgba(6, 24, 56, 0.08) 45%, transparent 72%);
+  border: 1px solid rgba(0, 70, 173, 0.12);
   pointer-events: none;
   z-index: 0;
+}
+
+.hero-slide__stage::before,
+.pdp-img::before {
+  left: 18%;
+  right: 18%;
+  bottom: 16px;
+  height: 24px;
 }
 
 .product-card__media img,
 .cat-card__media img {
   position: relative;
   z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 20px 22px 28px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  backface-visibility: visible;
   will-change: transform;
   transform-origin: center center;
-  animation: orbit3D 7.2s ease-in-out infinite;
+  animation: turntableSpin 9s linear infinite;
 }
 
 .product-card:nth-child(2n) .product-card__media img,
 .cat-card:nth-child(2n) .cat-card__media img {
-  animation-delay: -1.8s;
-  animation-duration: 7.8s;
+  animation-delay: -2.2s;
+  animation-duration: 9.8s;
 }
 
 .product-card:nth-child(3n) .product-card__media img,
 .cat-card:nth-child(3n) .cat-card__media img {
-  animation-delay: -3.6s;
-  animation-duration: 8.4s;
+  animation-delay: -4.5s;
+  animation-duration: 10.6s;
 }
 
 .product-card:nth-child(4n) .product-card__media img {
-  animation-delay: -5.1s;
+  animation-delay: -6.4s;
 }
 
+/* Pause smoothly on hover so buyers can inspect clearly with zero cropping */
 .product-card:hover .product-card__media img,
 .cat-card:hover .cat-card__media img {
   animation-play-state: paused;
-  transform: perspective(760px) rotateY(8deg) rotateX(6deg) translateY(-4px) scale(1.11);
+  transform: perspective(900px) rotateY(0deg) scale(0.98);
+}
+
+.hero-slide__stage {
+  height: 230px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 24px 30px;
+}
+
+.hero-slide__stage img {
+  position: relative;
+  z-index: 1;
+  max-height: 100%;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  backface-visibility: visible;
+  will-change: transform;
+  transform-origin: center center;
 }
 
 .hero-slide.is-active .hero-slide__stage img {
-  position: relative;
-  z-index: 1;
-  will-change: transform;
-  animation: orbit3DHero 6.4s ease-in-out infinite;
+  animation: turntableHero 7.5s linear infinite;
+}
+
+.hero-slide__stage:hover img {
+  animation-play-state: paused;
 }
 
 .pdp-img {
-  position: relative;
   cursor: grab;
-  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 24px 34px;
 }
 
 .pdp-img img {
   position: relative;
   z-index: 1;
+  max-width: 100%;
+  max-height: 100%;
+  padding: 0;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  backface-visibility: visible;
   will-change: transform;
-  transition: transform 0.12s ease-out;
-  animation: orbit3DHero 6.8s ease-in-out infinite;
+  transition: transform 0.14s ease-out;
+  animation: turntableHero 8s linear infinite;
 }
 
 .pdp-img.is-tilting img {
@@ -2857,7 +2908,7 @@ a {
   z-index: 2;
   padding: 4px 8px;
   border-radius: 6px;
-  background: rgba(6, 24, 56, 0.78);
+  background: rgba(6, 24, 56, 0.82);
   color: #fff;
   font-family: var(--font-mono);
   font-size: 10.5px;
