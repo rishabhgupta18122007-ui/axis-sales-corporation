@@ -434,27 +434,43 @@
     state.cart[sku] = (state.cart[sku] || 0) + n;
     saveState();
     renderCart();
+    const badge = document.getElementById('cartBadge');
+    if (badge) {
+      badge.classList.remove('is-bump');
+      void badge.offsetWidth;
+      badge.classList.add('is-bump');
+    }
     toast(`Added ${n} × ${product.shortSku} to cart`);
     if (openDrawer) openPanel('cartDrawer');
   }
 
-  /* ---------- Modals & Drawers ---------- */
+  /* ---------- Modals & Drawers (with Distinct Close Animation) ---------- */
   const backdrop = document.getElementById('backdrop');
 
-  function closeAll() {
+  function closeAll(immediate = false) {
     backdrop.classList.remove('is-open');
     document.querySelectorAll('.drawer.is-open, .modal.is-open').forEach((el) => {
+      if (immediate) {
+        el.classList.remove('is-open', 'is-closing');
+        if (el.classList.contains('drawer')) el.setAttribute('aria-hidden', 'true');
+        return;
+      }
+      el.classList.add('is-closing');
       el.classList.remove('is-open');
-      if (el.classList.contains('drawer')) el.setAttribute('aria-hidden', 'true');
+      setTimeout(() => {
+        el.classList.remove('is-closing');
+        if (el.classList.contains('drawer')) el.setAttribute('aria-hidden', 'true');
+      }, 220);
     });
     document.body.style.overflow = '';
   }
 
   function openPanel(id) {
-    closeAll();
+    closeAll(true);
     const el = document.getElementById(id);
     if (!el) return;
     backdrop.classList.add('is-open');
+    el.classList.remove('is-closing');
     el.classList.add('is-open');
     if (el.classList.contains('drawer')) el.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -1275,7 +1291,66 @@
     }
   });
 
+  /* ---------- Hero Sliding Product Carousel ---------- */
+  function initHeroSlider() {
+    const track = document.getElementById('heroSliderTrack');
+    const dotsWrap = document.getElementById('heroSliderDots');
+    const prevBtn = document.getElementById('heroPrev');
+    const nextBtn = document.getElementById('heroNext');
+    if (!track || !dotsWrap || CATEGORIES.length === 0) return;
+
+    let idx = 0;
+    let timer = null;
+
+    track.innerHTML = CATEGORIES.map((cat, i) => `
+      <div class="hero-slide ${i === 0 ? 'is-active' : ''}" data-slide="${i}">
+        <div class="hero-slide__stage">
+          <span class="hero-slide__tag">${esc(cat.codeRange)}</span>
+          <img src="${cat.image}" alt="${esc(cat.name)}" />
+        </div>
+        <div class="hero-slide__meta">
+          <div>
+            <h3 class="hero-slide__title">${esc(cat.name)}</h3>
+            <p class="hero-slide__desc">${esc(cat.short)}</p>
+          </div>
+          <button type="button" class="btn btn--dark btn--sm" data-cat-select="${cat.id}">View →</button>
+        </div>
+      </div>
+    `).join('');
+
+    dotsWrap.innerHTML = CATEGORIES.map((_, i) => `
+      <button type="button" class="hero-dot ${i === 0 ? 'is-active' : ''}" data-dot="${i}" aria-label="Slide ${i + 1}"></button>
+    `).join('');
+
+    function go(next) {
+      idx = (next + CATEGORIES.length) % CATEGORIES.length;
+      track.querySelectorAll('.hero-slide').forEach((s, i) => s.classList.toggle('is-active', i === idx));
+      dotsWrap.querySelectorAll('.hero-dot').forEach((d, i) => d.classList.toggle('is-active', i === idx));
+    }
+
+    function restart() {
+      if (timer) clearInterval(timer);
+      timer = setInterval(() => go(idx + 1), 3800);
+    }
+
+    prevBtn?.addEventListener('click', () => { go(idx - 1); restart(); });
+    nextBtn?.addEventListener('click', () => { go(idx + 1); restart(); });
+    dotsWrap.addEventListener('click', (e) => {
+      const dot = e.target.closest('[data-dot]');
+      if (dot) { go(Number(dot.dataset.dot)); restart(); }
+    });
+    track.addEventListener('mouseenter', () => { if (timer) clearInterval(timer); });
+    track.addEventListener('mouseleave', restart);
+    track.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cat-select]');
+      if (btn) selectCategory(btn.dataset.catSelect, true);
+    });
+
+    restart();
+  }
+
   /* ---------- Init ---------- */
+  initHeroSlider();
   renderCategories();
   renderProducts();
   renderCart();
