@@ -697,17 +697,17 @@
               </div>
             </label>
             <label class="pay-option">
-              <input type="radio" name="payMode" value="Dynamic UPI QR (Scan & Pay)" />
+              <input type="radio" name="payMode" value="UPI QR (Scan & Pay)" />
               <div>
-                <div class="pay-option__title">UPI QR — Scan &amp; Pay (Exact Bill Amount)</div>
-                <div class="pay-option__desc">${PAYMENT_CONFIG.upiId ? 'Auto-fills exact order total in GPay, PhonePe, Paytm or BHIM.' : 'Ready to enable — add your ICICI UPI ID (from iMobile/BHIM) to go live.'}</div>
+                <div class="pay-option__title">UPI QR — Scan &amp; Pay</div>
+                <div class="pay-option__desc">${PAYMENT_CONFIG.upiId ? 'Scan with GPay, PhonePe, Paytm or BHIM.' : 'Coming soon.'}</div>
               </div>
             </label>
             <label class="pay-option">
-              <input type="radio" name="payMode" value="Approved Credit Account / Pay on Dispatch" />
+              <input type="radio" name="payMode" value="Cash on Delivery" />
               <div>
-                <div class="pay-option__title">Dealer Credit / Pay on Dispatch</div>
-                <div class="pay-option__desc">For registered regular buyers &amp; local workshops.</div>
+                <div class="pay-option__title">Cash on Delivery</div>
+                <div class="pay-option__desc">Pay cash when your order is delivered.</div>
               </div>
             </label>
           </div>
@@ -772,20 +772,9 @@
             </div>
           `;
         } else {
+          payPanel.style.display = 'none';
           utrWrap.style.display = 'none';
           if (utrInput) utrInput.required = false;
-          payPanel.innerHTML = `
-            <div style="display:flex;gap:12px;align-items:flex-start;">
-              <div style="width:42px;height:42px;border-radius:9px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-border);display:grid;place-items:center;flex-shrink:0;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/><line x1="21" y1="14" x2="21" y2="21"/><line x1="14" y1="21" x2="18" y2="21"/></svg>
-              </div>
-              <div style="font-size:12.5px;line-height:1.5;color:var(--ink-secondary);">
-                <strong style="color:var(--ink);">Dynamic UPI QR needs 1 active UPI ID</strong><br/>
-                Generate a free UPI ID on <strong>ICICI iMobile</strong> or <strong>BHIM</strong> linked to account <span class="mono">401905000236</span>, then paste it into <span class="mono">PAYMENT_CONFIG.upiId</span>. The QR will automatically lock <strong>${fmt(exactTotal)}</strong>.<br/>
-                <span style="color:var(--accent-hover);font-weight:700;">For now, please select Bank Transfer (NEFT / RTGS / IMPS) above.</span>
-              </div>
-            </div>
-          `;
         }
       } else if (selected.includes('Bank Transfer') && PAYMENT_CONFIG.showBankDetailsOnFrontend) {
         payPanel.style.display = 'block';
