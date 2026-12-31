@@ -768,12 +768,12 @@
                   <span class="mono" style="font-size:21px;font-weight:800;color:var(--accent);">${fmt(exactTotal)}</span>
                   <button type="button" class="copy-mini" data-copy-val="${exactTotal}">Copy Amount</button>
                 </div>
-                <div class="pay-kv">
-                  <span class="pay-kv__lbl">UPI ID</span>
-                  <span style="display:flex;align-items:center;">
-                    <span class="pay-kv__val">${esc(PAYMENT_CONFIG.upiId)}</span>
-                    <button type="button" class="copy-mini" data-copy-val="${esc(PAYMENT_CONFIG.upiId)}">Copy</button>
-                  </span>
+                <div style="padding:6px 0;border-bottom:1px dashed var(--border);font-size:12.5px;">
+                  <div class="pay-kv__lbl" style="margin-bottom:2px;">UPI ID</div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                    <span class="pay-kv__val" style="white-space:nowrap;font-size:12px;">${esc(PAYMENT_CONFIG.upiId)}</span>
+                    <button type="button" class="copy-mini" style="margin:0;" data-copy-val="${esc(PAYMENT_CONFIG.upiId)}">Copy</button>
+                  </div>
                 </div>
                 <div class="pay-kv">
                   <span class="pay-kv__lbl">Payee</span>
