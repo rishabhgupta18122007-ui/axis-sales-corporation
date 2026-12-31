@@ -2775,7 +2775,7 @@ a {
 .hero-slide__stage,
 .pdp-img {
   perspective: 900px;
-  transform-style: preserve-3d;
+  isolation: isolate;
 }
 
 .product-card__media::before,
