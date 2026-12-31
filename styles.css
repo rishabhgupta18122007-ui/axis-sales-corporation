@@ -2753,6 +2753,119 @@ a {
   100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
 }
 
+/* ---------- 3D Continuous Orbital Product Motion ---------- */
+@keyframes orbit3D {
+  0%   { transform: perspective(760px) rotateY(-14deg) rotateX(5deg) translateY(0px) scale(1.01); }
+  25%  { transform: perspective(760px) rotateY(0deg) rotateX(8deg) translateY(-6px) scale(1.04); }
+  50%  { transform: perspective(760px) rotateY(14deg) rotateX(-3deg) translateY(-2px) scale(1.02); }
+  75%  { transform: perspective(760px) rotateY(0deg) rotateX(-6deg) translateY(3px) scale(1.01); }
+  100% { transform: perspective(760px) rotateY(-14deg) rotateX(5deg) translateY(0px) scale(1.01); }
+}
+
+@keyframes orbit3DHero {
+  0%   { transform: perspective(900px) rotateY(-18deg) rotateX(6deg) translateY(0px) scale(1.02); }
+  25%  { transform: perspective(900px) rotateY(0deg) rotateX(10deg) translateY(-10px) scale(1.06); }
+  50%  { transform: perspective(900px) rotateY(18deg) rotateX(-4deg) translateY(-4px) scale(1.03); }
+  75%  { transform: perspective(900px) rotateY(0deg) rotateX(-8deg) translateY(4px) scale(1.02); }
+  100% { transform: perspective(900px) rotateY(-18deg) rotateX(6deg) translateY(0px) scale(1.02); }
+}
+
+.product-card__media,
+.cat-card__media,
+.hero-slide__stage,
+.pdp-img {
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+
+.product-card__media::before,
+.cat-card__media::before,
+.hero-slide__stage::before,
+.pdp-img::before {
+  content: '';
+  position: absolute;
+  left: 24%;
+  right: 24%;
+  bottom: 10px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(6, 24, 56, 0.16), transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.product-card__media img,
+.cat-card__media img {
+  position: relative;
+  z-index: 1;
+  will-change: transform;
+  transform-origin: center center;
+  animation: orbit3D 7.2s ease-in-out infinite;
+}
+
+.product-card:nth-child(2n) .product-card__media img,
+.cat-card:nth-child(2n) .cat-card__media img {
+  animation-delay: -1.8s;
+  animation-duration: 7.8s;
+}
+
+.product-card:nth-child(3n) .product-card__media img,
+.cat-card:nth-child(3n) .cat-card__media img {
+  animation-delay: -3.6s;
+  animation-duration: 8.4s;
+}
+
+.product-card:nth-child(4n) .product-card__media img {
+  animation-delay: -5.1s;
+}
+
+.product-card:hover .product-card__media img,
+.cat-card:hover .cat-card__media img {
+  animation-play-state: paused;
+  transform: perspective(760px) rotateY(8deg) rotateX(6deg) translateY(-4px) scale(1.11);
+}
+
+.hero-slide.is-active .hero-slide__stage img {
+  position: relative;
+  z-index: 1;
+  will-change: transform;
+  animation: orbit3DHero 6.4s ease-in-out infinite;
+}
+
+.pdp-img {
+  position: relative;
+  cursor: grab;
+  overflow: hidden;
+}
+
+.pdp-img img {
+  position: relative;
+  z-index: 1;
+  will-change: transform;
+  transition: transform 0.12s ease-out;
+  animation: orbit3DHero 6.8s ease-in-out infinite;
+}
+
+.pdp-img.is-tilting img {
+  animation: none;
+}
+
+.pdp-3d-badge {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  z-index: 2;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(6, 24, 56, 0.78);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

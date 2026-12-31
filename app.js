@@ -517,8 +517,9 @@
 
     document.getElementById('pdpModalBody').innerHTML = `
       <div class="pdp-grid">
-        <div class="pdp-img">
-          <img src="${p.image}" alt="${esc(p.name)}" />
+        <div class="pdp-img" id="pdp3dStage">
+          <img src="${p.image}" alt="${esc(p.name)}" id="pdp3dImg" />
+          <span class="pdp-3d-badge">3D VIEW · HOVER</span>
         </div>
         <div>
           <span class="product-card__cat">${esc(getCategoryName(p.category))} · ${esc(p.grade)}</span>
@@ -540,6 +541,23 @@
     }
 
     openPanel('productModal');
+
+    // Interactive cursor-driven 3D tilt on product image
+    const stage3d = document.getElementById('pdp3dStage');
+    const img3d = document.getElementById('pdp3dImg');
+    if (stage3d && img3d) {
+      stage3d.addEventListener('pointermove', (ev) => {
+        const r = stage3d.getBoundingClientRect();
+        const px = (ev.clientX - r.left) / r.width - 0.5;
+        const py = (ev.clientY - r.top) / r.height - 0.5;
+        stage3d.classList.add('is-tilting');
+        img3d.style.transform = `perspective(900px) rotateY(${(px * 38).toFixed(1)}deg) rotateX(${(-py * 30).toFixed(1)}deg) scale(1.08)`;
+      });
+      stage3d.addEventListener('pointerleave', () => {
+        stage3d.classList.remove('is-tilting');
+        img3d.style.transform = '';
+      });
+    }
   }
 
   /* ---------- Checkout Modal ---------- */
