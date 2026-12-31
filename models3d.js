@@ -543,8 +543,8 @@
 
       renderer.setSize(cw, ch, false);
       m.camera.aspect = cw / ch;
-      m.camera.position.set(0, 1.05 + entry.rotX * 0.55, entry.zoom);
-      m.camera.lookAt(0, -0.22, 0);
+      m.camera.position.set(0, 1.15 + entry.rotX * 0.55, entry.zoom);
+      m.camera.lookAt(0, -0.20, 0);
       m.camera.updateProjectionMatrix();
 
       m.model.rotation.set(entry.rotX, entry.rotY + entry.phase, 0);
@@ -590,7 +590,7 @@
     if (entry.allowZoom) {
       canvas.addEventListener('wheel', (e) => {
         e.preventDefault();
-        entry.zoom = Math.max(3.4, Math.min(7.8, entry.zoom + e.deltaY * 0.003));
+        entry.zoom = Math.max(3.6, Math.min(8.5, entry.zoom + e.deltaY * 0.003));
       }, { passive: false });
     }
   }
@@ -609,7 +609,7 @@
         rotX: opts.rotX ?? 0.14,
         phase: opts.phase ?? 0,
         speed: opts.speed ?? 0.65,
-        zoom: opts.zoom ?? 4.05,
+        zoom: opts.zoom ?? 6.25,
         autoSpin: opts.autoSpin !== false,
         dragging: false,
         allowZoom: Boolean(opts.allowZoom)
@@ -640,7 +640,7 @@
       if (!entry) return;
       entry.rotY = 0.55;
       entry.rotX = 0.14;
-      entry.zoom = 5.25;
+      entry.zoom = 5.95;
       entry.autoSpin = true;
     },
 

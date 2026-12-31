@@ -159,8 +159,8 @@
       grid.querySelectorAll('canvas[data-cat-3d]').forEach((cv) => {
         window.AXIS_3D.mount(cv, cv.getAttribute('data-cat-3d'), {
           phase: Number(cv.getAttribute('data-cat-phase')) || 0,
-          speed: 0.58,
-          zoom: 5.55
+          speed: 0.62,
+          zoom: 6.35
         });
       });
     }
@@ -299,20 +299,33 @@
         </div>
         ${loadMoreHtml}
       `;
+
+      if (use3d) {
+        container.querySelectorAll('canvas[data-prod-3d]').forEach((cv) => {
+          window.AXIS_3D.mount(cv, cv.getAttribute('data-prod-3d'), {
+            phase: Number(cv.getAttribute('data-prod-phase')) || 0,
+            speed: 0.6,
+            zoom: 6.45
+          });
+        });
+      }
     } else {
+      const use3d = window.AXIS_3D && window.AXIS_3D.isSupported();
       container.innerHTML = `
         <div class="products-grid">
-          ${list.map((p) => `
+          ${list.map((p, idx) => `
             <article class="product-card">
               <div class="product-card__media" data-open-pdp="${esc(p.sku)}">
-                <img src="${p.image}" alt="${esc(p.name)}" loading="lazy" />
+                ${use3d
+                  ? `<canvas class="axis-3d-canvas" data-prod-3d="${p.category}" data-prod-phase="${((idx * 0.72) % 6.28).toFixed(2)}" aria-label="${esc(p.name)} 3D model"></canvas>`
+                  : `<img src="${p.image}" alt="${esc(p.name)}" loading="lazy" />`}
                 <div class="product-card__topbadges">
                   <span class="sku-pill">${esc(p.shortSku)}</span>
                   <span class="stock-pill ${p.price !== null ? 'stock-pill--in' : 'stock-pill--por'}">
                     ${p.price !== null ? 'In Stock' : 'On Request'}
                   </span>
                 </div>
-                <span class="card-3d-chip">VIEW 3D</span>
+                <span class="card-3d-chip">${use3d ? '3D SOLID' : 'VIEW 3D'}</span>
               </div>
               <div class="product-card__body">
                 <span class="product-card__cat">${esc(getCategoryName(p.category))} · SKF</span>
@@ -350,6 +363,16 @@
         </div>
         ${loadMoreHtml}
       `;
+
+      if (use3d) {
+        container.querySelectorAll('canvas[data-prod-3d]').forEach((cv) => {
+          window.AXIS_3D.mount(cv, cv.getAttribute('data-prod-3d'), {
+            phase: Number(cv.getAttribute('data-prod-phase')) || 0,
+            speed: 0.6,
+            zoom: 6.45
+          });
+        });
+      }
     }
 
     const loadMoreBtn = document.getElementById('loadMoreBtn');
@@ -577,8 +600,8 @@
       window.AXIS_3D.mount(pdpCanvas, p.category, {
         interactive: true,
         allowZoom: true,
-        zoom: 5.25,
-        speed: 0.7
+        zoom: 5.95,
+        speed: 0.68
       });
 
       const show3dBtn = document.getElementById('pdpShow3d');
@@ -1393,8 +1416,8 @@
       const heroCanvas = document.getElementById('hero3dCanvas');
       window.AXIS_3D.mount(heroCanvas, CATEGORIES[0].id, {
         interactive: true,
-        zoom: 5.45,
-        speed: 0.72
+        zoom: 6.25,
+        speed: 0.7
       });
     } else {
       track.innerHTML = CATEGORIES.map((cat, i) => `
